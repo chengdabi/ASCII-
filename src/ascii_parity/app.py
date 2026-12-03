@@ -719,7 +719,7 @@ class AsciiParityApp(tk.Tk):
             return
         self.revealed = index + 1
         self._paint_cell("channel", index, self.channel_bits[index], active=True)
-        self._after(78, lambda: self._reveal_bit(index + 1))
+        self._after(70, lambda: self._reveal_bit(index + 1))
 
     def _finish_frame(self) -> None:
         if not self.transmitting:
