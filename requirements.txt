@@ -1,0 +1,5 @@
+﻿# 运行环境：只需要 Python 3.9+ 标准库（tkinter），无第三方运行依赖。
+#
+# 可选：重新生成文档截图时需要 Pillow
+# pip install pillow
+# pillow>=10.0
