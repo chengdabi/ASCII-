@@ -23,7 +23,7 @@
 需要 Python 3.9 或更高版本。界面用的是 Tkinter，Windows 和 macOS 的 Python 安装包自带，Linux 可能要另外装 `python3-tk`。
 
 ```bash
-git clone <仓库地址>
+git clone https://github.com/chengdabi/ASCII-.git
 cd ascii-parity-simulator
 python main.py
 ```
