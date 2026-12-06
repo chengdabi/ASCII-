@@ -98,8 +98,6 @@ ascii-parity-simulator/
 
 项目按“main 分支保持可运行，功能分支开发，PR 合并”的方式协作。分支怎么开、提交信息怎么写、Pull Request 怎么发，以及课程要求的那次人为冲突怎么制造和解决，都写在 [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) 里。
 
-如果第一次用 Git，建议直接看 [Git 提交、分支与冲突操作手册](docs/Git提交、分支与冲突操作手册.docx)：从安装 Git 开始，每一步都有命令和“你应该看到”的提示。
-
 ```bash
 git switch -c feature/core
 git add src/ascii_parity/core.py
@@ -110,7 +108,3 @@ git push -u origin feature/core
 ## AI 使用记录
 
 开发过程中主要用 DeepSeek，三次比较有代表性的提示词、AI 的原始输出以及我们改了什么，记录在 [AI_Prompts_Log.md](AI_Prompts_Log.md)。课堂演示的流程和解说词在 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)。
-
-## 开源协议
-
-MIT License，见 [LICENSE](LICENSE)。
