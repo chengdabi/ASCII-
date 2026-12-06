@@ -75,7 +75,7 @@ ascii-parity-simulator/
 │   └── app.py           # 界面、动画、表格、日志
 ├── tests/test_core.py   # 20 个单元测试
 ├── assets/              # 运行截图和架构图
-├── docs/                # Git 流程、演示脚本、操作手册、架构图生成脚本
+├── docs/                # Git 协作流程与课堂演示脚本
 ├── Project_Requirements_and_Design.md
 ├── AI_Prompts_Log.md
 ├── LICENSE
@@ -108,3 +108,7 @@ git push -u origin feature/core
 ## AI 使用记录
 
 开发过程中主要用 DeepSeek，三次比较有代表性的提示词、AI 的原始输出以及我们改了什么，记录在 [AI_Prompts_Log.md](AI_Prompts_Log.md)。课堂演示的流程和解说词在 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)。
+
+## 开源协议
+
+MIT License，见 [LICENSE](LICENSE)。
