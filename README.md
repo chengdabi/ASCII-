@@ -6,6 +6,12 @@
 
 截图里输入的是 `Hello`，第 2 个字符 `e` 在信道中被翻转了一位。接收端数出 5 个 1，是奇数，偶校验不通过，所以报了错。
 
+## 程序结构
+
+![程序架构](assets/architecture.png)
+
+界面层（`app.py`、`theme.py`）只负责显示和交互；编码、校验位计算、校验判定和噪声模拟都放在 `core.py` 里，是不依赖界面的纯函数，可以单独跑单元测试。
+
 ## 程序能做什么
 
 输入一段英文（最多 24 个字符），程序会把每个字符编码成 8 位帧：**7 位 ASCII 数据加 1 位校验位**。点“发送”后，数据位从 D6 到 D0 逐位进入信道，最后是校验位 P；接收端收到完整的 8 位，重新数一遍 1 的个数，判断有没有出错。
@@ -24,7 +30,7 @@
 
 ```bash
 git clone https://github.com/chengdabi/ASCII-.git
-cd ascii-parity-simulator
+cd ASCII-
 python main.py
 ```
 
@@ -94,6 +100,12 @@ ascii-parity-simulator/
 | 陈思涵 | 2610250878 | 文档与测试：README、演示脚本、手工测试、截图排版 |
 | 张铭翔 | 2610250235 | 演示与材料：答辩 PPT、演示视频录制、课堂展示流程、参考资料整理 |
 
+## 仓库地址
+
+- GitHub：https://github.com/chengdabi/ASCII-
+
+压缩包里的内容与仓库保持一致，源码、文档、截图与 AI 记录都在仓库中。
+
 ## Git 协作
 
 项目按“main 分支保持可运行，功能分支开发，PR 合并”的方式协作。分支怎么开、提交信息怎么写、Pull Request 怎么发，以及课程要求的那次人为冲突怎么制造和解决，都写在 [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) 里。
@@ -104,6 +116,20 @@ git add src/ascii_parity/core.py
 git commit -m "feat(core): 实现 ASCII 编码与奇偶校验位计算"
 git push -u origin feature/core
 ```
+
+### 协作记录
+
+仓库目前共 15 次提交，按功能拆到分支开发，通过 Pull Request 合并回 `main`：
+
+| 分支 | 负责内容 | 合并方式 |
+| --- | --- | --- |
+| `核心代码区` | ASCII 编码、校验位计算、校验判定与单元测试 | PR #1 |
+| `界面开发` | 主界面布局、配色、表格与日志 | PR #2 |
+| `perf/animation` | 逐位传输动画的间隔与节奏 | PR #3 |
+| `docs/readme` | README、需求文档与 AI 使用记录 | PR #4 |
+
+课程要求的一次人为合并冲突，按 `docs/GIT_WORKFLOW.md` 第 4 节演练：两名成员从 `main` 各拉一条分支，修改 `app.py` 里同一行窗口宽度，合并时出现 `CONFLICT`，按事先约定的取值保留一种，冲突处理过程写在该文档里。
+
 
 ## AI 使用记录
 
