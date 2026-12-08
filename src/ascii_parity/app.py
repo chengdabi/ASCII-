@@ -58,6 +58,7 @@ from .theme import (
 
 APP_TITLE = "ASCII 码与奇偶校验收发模拟器"
 APP_VERSION = "v1.0"
+GROUP_NAME = "能跑就是好代码组"
 MAX_CHARS = 24
 
 # 舞台几何参数
@@ -101,7 +102,7 @@ class AsciiParityApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
 
-        self.title(f"{APP_TITLE} · {APP_VERSION}")
+        self.title(f"{APP_TITLE} · {APP_VERSION} · {GROUP_NAME}")
         self.configure(bg=BG)
         self.geometry("1200x700")
         self.minsize(1100, 640)
@@ -240,6 +241,15 @@ class AsciiParityApp(tk.Tk):
             padx=12,
             pady=5,
         ).grid(row=0, column=1, sticky="ne")
+
+        tk.Label(
+            header,
+            text=GROUP_NAME,
+            font=self.f_small,
+            fg=ACCENT,
+            bg=BG,
+            anchor="e",
+        ).grid(row=1, column=1, sticky="ne", pady=(4, 0))
 
     def _build_toolbar(self) -> None:
         card = tk.Frame(
