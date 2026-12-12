@@ -486,7 +486,7 @@ class AsciiParityApp(tk.Tk):
 
     def _center_window(self) -> None:
         """按工作区（扣除任务栏）居中，避免窗口底部被任务栏遮住。"""
-        width, height = 1200, 700
+        width, height = 1200, 760
         left, top = 0, 0
         area_w, area_h = self.winfo_screenwidth(), self.winfo_screenheight()
 
