@@ -100,7 +100,7 @@ ascii-parity-simulator/
 | 冯耔栋 | 2610250242 | 界面：布局、配色、表格和日志 |
 | 王俊皓 | 2610250266 | 交互：逐位传输动画、点击翻转、随机噪声 |
 | 陈思涵 | 2610250878 | 文档与测试：README、演示脚本、手工测试、截图排版 |
-| 张铭翔 | 2610250235 | 演示与材料：答辩 PPT、演示视频录制、课堂展示流程、参考资料整理 |
+| 张铭翔 | 2610250235 | 冲突演练：与组长一起制造并解决主窗口尺寸的合并冲突，整理 Git 协作流程 |
 
 ## 仓库地址
 
@@ -113,24 +113,25 @@ ascii-parity-simulator/
 项目按“main 分支保持可运行，功能分支开发，PR 合并”的方式协作。分支怎么开、提交信息怎么写、Pull Request 怎么发，以及课程要求的那次人为冲突怎么制造和解决，都写在 [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) 里。
 
 ```bash
-git switch -c feature/core
+git switch -c 核心代码区
 git add src/ascii_parity/core.py
 git commit -m "feat(core): 实现 ASCII 编码与奇偶校验位计算"
-git push -u origin feature/core
+git push -u origin 核心代码区
 ```
 
 ### 协作记录
 
-仓库目前共 15 次提交，按功能拆到分支开发，通过 Pull Request 合并回 `main`：
+仓库目前共 23 次提交（含合并提交），按功能拆到分支开发，通过 Pull Request 合并回 `main`：
 
 | 分支 | 负责内容 | 合并方式 |
 | --- | --- | --- |
 | `核心代码区` | ASCII 编码、校验位计算、校验判定与单元测试 | PR #1 |
 | `界面开发` | 主界面布局、配色、表格与日志 | PR #2 |
-| `perf/animation` | 逐位传输动画的间隔与节奏 | PR #3 |
+| `feature/animation` | 逐位传输动画的间隔与节奏 | PR #3 |
 | `docs/readme` | README、需求文档与 AI 使用记录 | PR #4 |
+| `feature/ui-width-a` / `feature/ui-width-b` | 人为制造并解决一次合并冲突（主窗口尺寸） | 合并提交 `226b53d` |
 
-课程要求的一次人为合并冲突，按 `docs/GIT_WORKFLOW.md` 第 4 节演练：两名成员从 `main` 各拉一条分支，修改 `app.py` 里同一行窗口宽度，合并时出现 `CONFLICT`，按事先约定的取值保留一种，冲突处理过程写在该文档里。
+课程要求的一次人为合并冲突真的做过一次，过程记在 `docs/GIT_WORKFLOW.md` 第 4 节。张铭翔和组长各从 `main` 拉一条分支：`feature/ui-width-a` 把 `app.py` 里 `_center_window()` 的 `width, height = 1200, 700` 改成 `1280, 720`，`feature/ui-width-b` 把同一行改成 `1200, 760`；先合并 a，再合并 b 时出现 `CONFLICT (content)`，对照 `<<<<<<< HEAD` 标记协商后两边都放弃，恢复成 `1200, 700`。解决冲突的合并提交是 `226b53d`，`git show 226b53d` 可以看到完整过程。
 
 
 ## AI 使用记录

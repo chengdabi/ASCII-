@@ -1,7 +1,7 @@
 # Git 协作流程与冲突演练
 
 > 本文档对应实验要求中的「分支隔离开发、清晰的提交记录、真实处理一次合并冲突」。
-> 命令以 Gitee 为例，GitHub 的用法完全相同。
+> 命令以 GitHub 为例，仓库地址 https://github.com/chengdabi/ASCII- 。
 
 ---
 
@@ -11,17 +11,17 @@
 main ─────●────────●────────●────────●────────●───→  可运行、可演示
            \      /          \      /          \
             ●────●            ●────●            ●     功能分支（PR 合并）
-        feature/core      feature/ui       docs/design
+        核心代码区        界面开发         docs/readme
 ```
 
 | 分支 | 用途 | 生命周期 |
 | --- | --- | --- |
 | `main` | 稳定版本，随时可 `python main.py` | 长期 |
-| `docs/design` | 需求与设计文档 | 合并后删除 |
-| `feature/core` | ASCII 编码、校验位、单元测试 | 合并后删除 |
-| `feature/ui` | 深色主题、布局、表格与日志 | 合并后删除 |
-| `feature/animation` | 逐位动画、点击翻转、随机噪声 | 合并后删除 |
-| `docs/readme` | README、截图、AI 日志 | 合并后删除 |
+| `核心代码区` | ASCII 编码、校验位、单元测试 | PR #1 合并后保留 |
+| `界面开发` | 深色主题、布局、表格与日志 | PR #2 合并后保留 |
+| `feature/animation` | 逐位动画、点击翻转、随机噪声 | PR #3 合并后保留 |
+| `docs/readme` | README、截图、AI 日志 | PR #4 合并后保留 |
+| `feature/ui-width-a` / `feature/ui-width-b` | 冲突演练：同一行窗口尺寸 | 留作冲突记录 |
 
 **规则**
 
@@ -29,7 +29,7 @@ main ─────●────────●────────●─
 2. 每个分支只做一件事，名字用 `类型/主题`；
 3. 合并前先 `git pull --rebase origin main`，保持线性历史；
 4. 通过 Pull Request 合并，至少 1 人 Review；
-5. 合并后删除远端分支。
+5. 合并后的远端分支先保留，方便回看 PR 与冲突记录，答辩结束后再清理。
 
 ---
 
@@ -53,6 +53,8 @@ main ─────●────────●────────●─
 
 一次提交只做一件事；提交信息用中文写清楚「做了什么」，不要写 `update`、`fix bug`。
 
+> 早期仓库里还留着 `Add files via upload`、`细节的改动` 两条不规范的信息，是初始化阶段直接在网页上改文件留下的；之后合进 `main` 的提交都按上面的格式写。
+
 ---
 
 ## 3. 日常开发流程
@@ -60,8 +62,8 @@ main ─────●────────●────────●─
 ### 3.1 第一次克隆
 
 ```bash
-git clone https://gitee.com/your-team/ascii-parity-simulator.git
-cd ascii-parity-simulator
+git clone https://github.com/chengdabi/ASCII-.git
+cd ASCII-
 git config user.name  "你的名字"
 git config user.email "你的邮箱"
 ```
@@ -71,20 +73,20 @@ git config user.email "你的邮箱"
 ```bash
 git switch main
 git pull --rebase origin main
-git switch -c feature/core
+git switch -c 核心代码区
 
 # 写代码……
 python -m unittest discover -s tests -v
 
 git add src/ascii_parity/core.py tests/test_core.py
 git commit -m "feat(core): 实现 ASCII 编码与奇偶校验位计算"
-git push -u origin feature/core
+git push -u origin 核心代码区
 ```
 
 ### 3.3 提交 Pull Request
 
 1. 打开仓库页面，点击「新建 Pull Request」；
-2. 源分支选 `feature/core`，目标分支选 `main`；
+2. 源分支选 `核心代码区`，目标分支选 `main`；
 3. 标题与提交信息一致，描述里写：
    - 做了什么；
    - 怎么验证（命令 / 截图）；
@@ -115,31 +117,32 @@ git push -u origin feature/core
 ```bash
 # 成员 A
 git switch -c feature/ui-width-a
-# 把 app.py 中的 self.geometry("1200x700") 改成 "1280x720"
+# 把 app.py 里 _center_window() 中的 width, height = 1200, 700 改成 1280, 720
 git commit -am "style(ui): 加宽主窗口到 1280"
 git push -u origin feature/ui-width-a
 
 # 成员 B（从旧 main 拉出）
 git switch main
 git switch -c feature/ui-width-b
-# 把同一行改成 "1200x760"
+# 把同一行改成 1200, 760
 git commit -am "style(ui): 调整主窗口高度到 760"
 git push -u origin feature/ui-width-b
 ```
 
-先把 A 合并进 `main`，再让 B 更新并合并：
+先把 A 合并进 `main`，再把 B 合进来：
 
 ```bash
 git switch main
-git pull --rebase origin main
 git merge --no-ff feature/ui-width-a
 git push origin main
 
 git switch feature/ui-width-b
 git fetch origin
-git rebase origin/main
+git merge origin/main
 # 此时出现冲突：CONFLICT (content): Merge conflict in src/ascii_parity/app.py
 ```
+
+冲突由合并提交记录：解决冲突后 `git commit` 会生成一条有两个父提交的合并提交，提交信息里写清冲突文件、原因和最终取值，`git log --merges` 可以直接看到。
 
 ### 4.2 在 VS Code 中解决
 
@@ -147,39 +150,40 @@ git rebase origin/main
 
 ```text
 <<<<<<< HEAD
-        self.geometry("1280x720")
+        width, height = 1280, 720
 =======
-        self.geometry("1200x760")
+        width, height = 1200, 760
 >>>>>>> feature/ui-width-b
 ```
 
 处理步骤：
 
-1. 与对方沟通：屏幕是 1280×800，宽度 1280 会贴边，最终保留 **1200×720**；
-2. 点击「Accept Incoming Change」或直接编辑，删除 `<<<<<<<`、`=======`、`>>>>>>>` 三行；
-3. 保存后运行程序确认窗口正常；
-4. 继续 rebase：
+1. 先确认屏幕：1280×800 的笔记本上宽度 1280 会贴边，高度 760 加上标题栏会顶到任务栏，两边都不合适，协商后恢复成 **1200, 700**；
+2. 点击「Accept Incoming Change」或直接编辑，删掉 `<<<<<<<`、`=======`、`>>>>>>>` 三行，只留下 `width, height = 1200, 700`；
+3. 保存后运行程序确认窗口正常，然后提交合并：
 
 ```bash
 git add src/ascii_parity/app.py
-git rebase --continue
-python main.py          # 验证
-git push --force-with-lease origin feature/ui-width-b
+python main.py                      # 验证窗口
+git commit -m "merge: 合并 feature/ui-width-b 并解决主窗口尺寸冲突"
+git push origin main
 ```
 
-5. 在 Gitee 上发起 PR，描述中附上冲突截图与最终取值理由。
+4. 合并提交会同时有两个父提交，`git log --graph` 能直接看出分叉与合回的位置。
 
 ### 4.3 冲突记录留痕
 
-- 保留 `git log --graph --oneline --all` 的截图；
-- 在 PR 描述中写清楚「冲突文件 / 冲突原因 / 最终方案」；
-- 合并提交信息示例：
+- 建议保留 `git log --graph --oneline --all` 的截图；
+- 合并提交信息写清楚「冲突文件 / 冲突原因 / 最终方案」，当时用的就是下面这条（提交 `226b53d`）：
 
 ```text
 merge: 合并 feature/ui-width-b 并解决主窗口尺寸冲突
 
 冲突文件：src/ascii_parity/app.py
-最终取值：1200x700（兼顾 1280x800 笔记本与 1920x1080 投影）
+冲突原因：feature/ui-width-a 与本分支同时修改 _center_window() 里的同一行窗口尺寸
+最终取值：1200, 700（1280 宽在 1280x800 笔记本上贴边，760 高会被任务栏挡住）
+
+已删除 <<<<<<< / ======= / >>>>>>> 标记，python main.py 验证窗口正常。
 ```
 
 ### 4.4 避免冲突的习惯
@@ -190,29 +194,15 @@ merge: 合并 feature/ui-width-b 并解决主窗口尺寸冲突
 
 ---
 
-## 5. 建议的提交历史
-
-| # | 提交信息 | 涉及文件 |
-| --- | --- | --- |
-| 1 | `chore: 初始化仓库，添加 README 与 .gitignore` | `README.md`、`.gitignore` |
-| 2 | `docs: 完成需求与设计文档初稿` | `Project_Requirements_and_Design.md` |
-| 3 | `feat(core): 实现 ASCII 编码与奇偶校验位计算` | `core.py` |
-| 4 | `test(core): 覆盖 0–127 全码值与单/双比特翻转` | `test_core.py` |
-| 5 | `feat(ui): 搭建深色主题主窗口与三栏舞台` | `app.py`、`theme.py` |
-| 6 | `feat(ui): 增加字符帧表格与校验日志` | `app.py` |
-| 7 | `feat(animation): 实现逐位传输与点击翻转` | `app.py` |
-| 8 | `fix(ui): 修复奇校验切换后判定错误` | `app.py`、`core.py` |
-| 9 | `docs: 补充 AI 提示词记录` | `AI_Prompts_Log.md` |
-| 10 | `docs(readme): 添加运行截图与团队分工` | `README.md`、`assets/` |
-| 11 | `merge: 合并 feature/ui 并解决窗口尺寸冲突` | `app.py` |
-| 12 | `chore: 发布 v1.0.0` | `LICENSE`、`README.md` |
-
-查看历史：
+## 5. 查看提交历史
 
 ```bash
 git log --graph --oneline --decorate --all
 git log --stat --since="4 weeks ago"
+git log --merges --oneline          # 只看合并提交与冲突处理
 ```
+
+本仓库的提交不是按某个模板补出来的，上面的命令能直接看到真实历史：初始化、需求文档、三条功能分支各自的提交、四次 PR 合并，以及一次解决冲突的合并提交。
 
 ---
 
