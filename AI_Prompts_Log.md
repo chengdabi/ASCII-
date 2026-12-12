@@ -169,6 +169,8 @@ def _reveal_bit(self, index):
     self._after(78, lambda: self._reveal_bit(index + 1))
 ```
 
+（上面是当时的写法，后来在 PR #3 里把间隔从 78 调到 70，现在对应 `app.py` 里的 `self._after(70, lambda: ...)`。）
+
 发送期间禁掉编码、发送、清空，信道还能点，方便边发边制造噪声。关闭窗口时把挂起的 `after` 全部取消。
 
 ### 结果
